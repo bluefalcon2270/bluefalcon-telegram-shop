@@ -74,6 +74,11 @@ LANG = {
         'btn_add_faq': "➕ Add FAQ",
         'btn_manage_faqs': "🗑 Manage FAQs",
         'action_cancelled': "✅ Action cancelled.",
+        'receipt_enter_number': "❌ Please enter a valid number only (e.g. 50):",
+        'admin_btn_add_product': "➕ Add Product",
+        'admin_btn_add_faq': "➕ Add FAQ",
+        'bot_started': "✅ *Bot is online!*\nVersion: {version}\nAdmin: `{admin_id}`",
+        'balance_updated_by_admin': "💰 *Your balance has been updated by the admin.*\nNew balance: *{balance}*",
 
         # Admin Panel localization
         'admin_btn_stats': "📊 Statistics",
@@ -164,7 +169,7 @@ LANG = {
         # Order History
         'order_history_title': "📦 *تاریخچه سفارشات*\n\n",
         'no_orders': "📦 *هنوز سفارشی ثبت نشده.*\n\nبعد از خرید، تاریخچه اینجا نمایش داده می‌شود.",
-        'order_entry': "🛒 *{name}* — {price} تومان\n📅 {date}\n\n",
+        'order_entry': "🛒 *{name}* — ${price}\n📅 {date}\n\n",
 
         # FAQ
         'faq_list': "❓ *سوالات متداول*\n\nیک سوال انتخاب کنید:",
@@ -209,6 +214,11 @@ LANG = {
         'btn_add_faq': "➕ افزودن سوال",
         'btn_manage_faqs': "🗑 مدیریت سوالات متداول",
         'action_cancelled': "✅ عملیات لغو شد.",
+        'receipt_enter_number': "❌ لطفاً فقط عدد وارد کنید (مثلاً 50):",
+        'admin_btn_add_product': "➕ افزودن محصول",
+        'admin_btn_add_faq': "➕ افزودن سوال",
+        'bot_started': "✅ *ربات آنلاین شد!*\nنسخه: {version}\nادمین: `{admin_id}`",
+        'balance_updated_by_admin': "💰 *موجودی شما توسط مدیر بروز شد.*\nموجودی جدید: *{balance}*",
 
         # Admin Panel localization
         'admin_btn_stats': "📊 آمار",

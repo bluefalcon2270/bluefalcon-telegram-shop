@@ -93,11 +93,16 @@ def on_message(message):
     if state == 'IDLE':
         return  # Ignore stray messages silently
 
-    # ── RECEIPT FLOW ──────────────────────
+    # ── RECEIPT FLOW ──────────────────
     elif state == 'WAIT_RECEIPT_AMOUNT':
         # Bug #3 fixed: ask amount first, then receipt ID
-        if not text.replace('.', '', 1).isdigit():
-            return bot.send_message(chat_id, "❌ Please enter a number only (e.g. 50):")
+        # Bug #2 fixed: reject zero and non-numeric values
+        try:
+            val = float(text)
+            if val <= 0:
+                raise ValueError
+        except ValueError:
+            return bot.send_message(chat_id, t(l, 'receipt_enter_number'))
         set_user_state(uid, 'WAIT_RECEIPT', {'amount': text})
         bot.send_message(chat_id, t(l, 'enter_receipt'))
 
@@ -123,19 +128,19 @@ def on_message(message):
     # ── ADMIN PRODUCT FSM ─────────────────
     elif state == 'WAIT_PROD_NAME':
         u['temp_data']['name'] = text
-        set_user_state(uid, 'WAIT_PROD_DESC', u['temp_data'])
+        set_user_state(uid, 'WAIT_PROD_DESC', dict(u['temp_data']))
         bot.send_message(chat_id, t(l, 'admin_fsm_prod_desc'))
 
     elif state == 'WAIT_PROD_DESC':
         u['temp_data']['description'] = text
-        set_user_state(uid, 'WAIT_PROD_PRICE', u['temp_data'])
+        set_user_state(uid, 'WAIT_PROD_PRICE', dict(u['temp_data']))
         bot.send_message(chat_id, t(l, 'admin_fsm_prod_price'))
 
     elif state == 'WAIT_PROD_PRICE':
         if not text.isdigit():
             return bot.send_message(chat_id, t(l, 'admin_fsm_numbers_only'))
         u['temp_data']['price'] = float(text)
-        set_user_state(uid, 'WAIT_PROD_CONTENT', u['temp_data'])
+        set_user_state(uid, 'WAIT_PROD_CONTENT', dict(u['temp_data']))
         bot.send_message(chat_id, t(l, 'admin_fsm_prod_content'))
 
     elif state == 'WAIT_PROD_CONTENT':
@@ -187,7 +192,7 @@ def on_message(message):
     # ── ADMIN FAQ FSM ─────────────────────
     elif state == 'WAIT_FAQ_Q':
         u['temp_data']['q'] = text
-        set_user_state(uid, 'WAIT_FAQ_A', u['temp_data'])
+        set_user_state(uid, 'WAIT_FAQ_A', dict(u['temp_data']))
         bot.send_message(chat_id, t(l, 'admin_fsm_faq_a'))
 
     elif state == 'WAIT_FAQ_A':
@@ -229,9 +234,12 @@ def on_message(message):
         bot.send_message(chat_id, t(l, 'admin_fsm_broadcast_start'))
 
         # Bug #6 fixed: non-blocking thread so bot stays responsive
-        def do_broadcast(msg_text, admin_chat_id, admin_lang):
+        # Bug #9 fixed: skip admin's own ID from the broadcast
+        def do_broadcast(msg_text, admin_chat_id, admin_lang, admin_id):
             sent, failed = 0, 0
             for user_id in list(db['users'].keys()):
+                if str(user_id) == str(admin_id):
+                    continue
                 try:
                     bot.send_message(user_id, msg_text)
                     sent += 1
@@ -239,7 +247,7 @@ def on_message(message):
                     failed += 1
             bot.send_message(admin_chat_id, t(admin_lang, 'admin_fsm_broadcast_done', sent=sent, failed=failed))
 
-        threading.Thread(target=do_broadcast, args=(text, chat_id, l), daemon=True).start()
+        threading.Thread(target=do_broadcast, args=(text, chat_id, l, config.ADMIN_ID), daemon=True).start()
 
     # ── ADMIN USER MANAGEMENT FSM ─────────
     elif state == 'WAIT_ADMIN_USER_ID':
@@ -267,6 +275,12 @@ def on_message(message):
             db['users'][target_uid]['balance'] = round(db['users'][target_uid]['balance'] + float(text), 2)
             save_db()
             bot.send_message(chat_id, t(l, 'admin_fsm_added_bal', amount=f"${text}", target=target_uid, new_bal=f"${db['users'][target_uid]['balance']}"), parse_mode='Markdown')
+            # Notify the user their balance changed
+            try:
+                target_lang = get_lang(target_uid)
+                bot.send_message(target_uid, t(target_lang, 'balance_updated_by_admin', balance=f"${db['users'][target_uid]['balance']}"), parse_mode='Markdown')
+            except Exception:
+                pass
         set_user_state(uid, 'IDLE')
 
     elif state == 'WAIT_ADMIN_USER_SUB_BAL':
@@ -279,6 +293,12 @@ def on_message(message):
             db['users'][target_uid]['balance'] = new_bal
             save_db()
             bot.send_message(chat_id, t(l, 'admin_fsm_sub_bal', amount=f"${text}", target=target_uid, new_bal=f"${new_bal}"), parse_mode='Markdown')
+            # Notify the user their balance changed
+            try:
+                target_lang = get_lang(target_uid)
+                bot.send_message(target_uid, t(target_lang, 'balance_updated_by_admin', balance=f"${new_bal}"), parse_mode='Markdown')
+            except Exception:
+                pass
         set_user_state(uid, 'IDLE')
 
 # ─────────────────────────────────────────
@@ -310,4 +330,13 @@ if __name__ == '__main__':
         pass
 
     logger.info(f"BlueFalcon Bot V{version} Started! Admin: {config.ADMIN_ID}")
+
+    # Notify admin that the bot is online
+    if config.ADMIN_ID:
+        try:
+            admin_lang = get_lang(config.ADMIN_ID)
+            bot.send_message(config.ADMIN_ID, t(admin_lang, 'bot_started', version=version, admin_id=config.ADMIN_ID), parse_mode='Markdown')
+        except Exception:
+            pass
+
     bot.infinity_polling(timeout=30, long_polling_timeout=20, logger_level=None)

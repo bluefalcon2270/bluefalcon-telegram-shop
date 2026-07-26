@@ -2,8 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
-## v4.2.0 (Admin Panel Localization):
-- **Localization**: The Admin Panel and all administrative bot prompts are now fully localized. If a user sets their language to Persian (`fa`), the entire Admin Panel interface, FSM states, and system notifications will be displayed in Persian.
+## v4.3.0 (Full Bug Fix Pass):
+- Fixed missing `admin_btn_add_product` / `admin_btn_add_faq` locale keys (buttons showed raw key name).
+- Fixed $0 and negative receipt amounts being accepted; now properly rejected with a localized error.
+- Fixed last hardcoded English error string in receipt amount input — now fully localized.
+- Fixed FAQ button showing `...` on questions shorter than 20 characters.
+- Fixed FA order history showing "Toman" when system operates in dollars ($).
+- Fixed admin receiving their own broadcast message.
+- Fixed `bluefalcon.sh` stop not using `|| true` in toggle, which could abort the script.
+- Fixed `bluefalcon.sh` uninstall leaving behind the bot token and logs (security fix).
+- Added SIGKILL fallback in `bluefalcon.sh` stop if SIGTERM doesn't work within 3 seconds.
+- Added product-existence guard on all product edit callbacks to prevent acting on stale state.
+- Added `else` feedback branch when deleting an already-deleted product or FAQ.
+- Fixed fragile `temp_data` mutation by passing `dict()` copies to `set_user_state`.
+- **New:** Admin receives a startup notification every time the bot starts.
+- **New:** Users are automatically notified when admin manually updates their balance.
+- **New:** Cached `bot.get_me()` at startup — Invite Friend no longer makes a live API call every tap.
 
 ## v4.1.0 (Audit Fixes & New Features):
 - **Product Delivery**: Products now have a "content" field that is automatically delivered to the buyer upon successful purchase. Products also now support descriptions.

@@ -106,21 +106,29 @@ def handle_admin_callback(call):
 
     elif data.startswith('editname_prod_'):
         pid = data.replace('editname_prod_', '', 1)
+        if pid not in db['products']:
+            return bot.answer_callback_query(call.id, t(l, 'admin_not_found'), show_alert=True)
         set_user_state(uid, 'WAIT_PROD_EDIT_NAME', {'pid': pid})
         bot.edit_message_text(t(l, 'admin_send_new_text', key='Product Name'), chat_id, call.message.message_id, parse_mode='Markdown')
 
     elif data.startswith('editprice_prod_'):
         pid = data.replace('editprice_prod_', '', 1)
+        if pid not in db['products']:
+            return bot.answer_callback_query(call.id, t(l, 'admin_not_found'), show_alert=True)
         set_user_state(uid, 'WAIT_PROD_EDIT_PRICE', {'pid': pid})
         bot.edit_message_text(t(l, 'admin_fsm_prod_price'), chat_id, call.message.message_id)
         
     elif data.startswith('editdesc_prod_'):
         pid = data.replace('editdesc_prod_', '', 1)
+        if pid not in db['products']:
+            return bot.answer_callback_query(call.id, t(l, 'admin_not_found'), show_alert=True)
         set_user_state(uid, 'WAIT_PROD_EDIT_DESC', {'pid': pid})
         bot.edit_message_text(t(l, 'admin_fsm_prod_desc'), chat_id, call.message.message_id)
         
     elif data.startswith('editcontent_prod_'):
         pid = data.replace('editcontent_prod_', '', 1)
+        if pid not in db['products']:
+            return bot.answer_callback_query(call.id, t(l, 'admin_not_found'), show_alert=True)
         set_user_state(uid, 'WAIT_PROD_EDIT_CONTENT', {'pid': pid})
         bot.edit_message_text(t(l, 'admin_fsm_prod_content'), chat_id, call.message.message_id)
 
@@ -132,13 +140,17 @@ def handle_admin_callback(call):
             bot.answer_callback_query(call.id, "🗑", show_alert=False)
             call.data = 'admin_products'
             handle_admin_callback(call)
+        else:
+            bot.answer_callback_query(call.id, t(l, 'admin_not_found'), show_alert=True)
 
     # FAQs Management
     elif data == 'admin_faqs':
         mk = types.InlineKeyboardMarkup()
         mk.add(types.InlineKeyboardButton(t(l, 'admin_btn_add_faq'), callback_data='admin_add_faq'))
         for fid, f in db['faqs'].items():
-            mk.add(types.InlineKeyboardButton(f"❓ {f['q'][:20]}...", callback_data=f'admin_faq_{fid}'))
+            q = f['q']
+            label = q if len(q) <= 20 else q[:20] + '...'
+            mk.add(types.InlineKeyboardButton(f"❓ {label}", callback_data=f'admin_faq_{fid}'))
         mk.add(types.InlineKeyboardButton(t(l, 'btn_back'), callback_data='menu_admin'))
         bot.edit_message_text(t(l, 'admin_faqs_title'), chat_id, call.message.message_id, reply_markup=mk, parse_mode='Markdown')
 
@@ -177,6 +189,8 @@ def handle_admin_callback(call):
             bot.answer_callback_query(call.id, "🗑", show_alert=False)
             call.data = 'admin_faqs'
             handle_admin_callback(call)
+        else:
+            bot.answer_callback_query(call.id, t(l, 'admin_not_found'), show_alert=True)
 
     # User Management Balance Callbacks
     elif data.startswith('adminuser_add_'):

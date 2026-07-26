@@ -252,7 +252,10 @@ do_stop_bot() {
         local pid
         pid=$(cat bot.pid 2>/dev/null || echo "")
         if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
-            kill "$pid"; sleep 1
+            kill "$pid"
+            sleep 3
+            # Bug #14 fix: SIGKILL fallback if process didn't exit cleanly
+            kill -0 "$pid" 2>/dev/null && kill -9 "$pid" 2>/dev/null || true
         fi
         rm -f bot.pid
     fi
@@ -262,7 +265,8 @@ toggle_bot() {
     local s; s=$(get_bot_status)
     if [[ "$s" == RUNNING* ]]; then
         echo ""
-        run_task "Stopping Bot" do_stop_bot
+        # Bug #10 fix: || true so a failed stop doesn't abort the script
+        run_task "Stopping Bot" do_stop_bot || true
         auto_return "⏹ Bot stopped."
     else
         echo ""
@@ -277,6 +281,9 @@ remove_bot() {
     if [[ "$confirm" =~ ^[Yy]$ ]]; then
         run_task "Stopping Bot" do_stop_bot || true
         rm -rf "$BOT_DIR"
+        # Bug #4 fix: remove credentials and logs so no sensitive data is left behind
+        rm -rf "$CONFIG_DIR"
+        rm -f "$LOG_FILE" "$SCRIPT_LOG"
         rm -f /usr/local/bin/bluefalcon
         auto_return "[ ${C_RED}🗑${C_RESET} ] Bot removed completely."
     else

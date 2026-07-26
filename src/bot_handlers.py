@@ -7,6 +7,12 @@ from datetime import datetime
 
 bot = telebot.TeleBot(config.BOT_TOKEN, parse_mode='Markdown')
 
+# Cache bot username once at startup to avoid an API call on every invite tap (Bug #13 fix)
+try:
+    BOT_USERNAME = bot.get_me().username
+except Exception:
+    BOT_USERNAME = None
+
 def get_lang(uid):
     return get_user(uid).get('lang') or 'en'
 
@@ -213,8 +219,8 @@ def handle_callback_user(call):
 
     elif data == 'menu_invite':
         u = get_user(uid)
-        bot_info = bot.get_me()
-        link = f"https://t.me/{bot_info.username}?start={uid}"
+        username = BOT_USERNAME or bot.get_me().username
+        link = f"https://t.me/{username}?start={uid}"
         mk = types.InlineKeyboardMarkup()
         mk.add(types.InlineKeyboardButton(t(l, 'btn_back'), callback_data='menu_account'))
         text = t(l, 'invite_friend', link=link, total=u['invites'], active=u['active_invites'])
