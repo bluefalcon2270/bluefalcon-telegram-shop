@@ -62,8 +62,9 @@ def on_start(message):
 @bot.message_handler(commands=['cancel'])
 def on_cancel(message):
     uid = message.from_user.id
+    l = get_lang(uid)
     set_user_state(uid, 'IDLE')
-    bot.send_message(message.chat.id, "✅ Action cancelled.")
+    bot.send_message(message.chat.id, t(l, 'action_cancelled'))
 
 # ─────────────────────────────────────────
 # All messages
@@ -111,9 +112,10 @@ def on_message(message):
                 types.InlineKeyboardButton("❌ Reject", callback_data=f"reject_{uid}")
             )
             user_name = message.from_user.username or message.from_user.first_name or str(uid)
+            admin_lang = get_lang(config.ADMIN_ID)
             bot.send_message(
                 config.ADMIN_ID,
-                f"🧾 *New Receipt*\n👤 User: @{user_name} (`{uid}`)\n💰 Amount: *${amount}*\n📄 Receipt ID: `{text}`",
+                t(admin_lang, 'admin_receipt_new', username=user_name, uid=uid, amount=f"${amount}", text=text),
                 reply_markup=mk,
                 parse_mode='Markdown'
             )
@@ -122,19 +124,19 @@ def on_message(message):
     elif state == 'WAIT_PROD_NAME':
         u['temp_data']['name'] = text
         set_user_state(uid, 'WAIT_PROD_DESC', u['temp_data'])
-        bot.send_message(chat_id, "📄 Enter product description:")
+        bot.send_message(chat_id, t(l, 'admin_fsm_prod_desc'))
 
     elif state == 'WAIT_PROD_DESC':
         u['temp_data']['description'] = text
         set_user_state(uid, 'WAIT_PROD_PRICE', u['temp_data'])
-        bot.send_message(chat_id, "💵 Enter product price (numbers only):")
+        bot.send_message(chat_id, t(l, 'admin_fsm_prod_price'))
 
     elif state == 'WAIT_PROD_PRICE':
         if not text.isdigit():
-            return bot.send_message(chat_id, "❌ Numbers only. Try again:")
+            return bot.send_message(chat_id, t(l, 'admin_fsm_numbers_only'))
         u['temp_data']['price'] = float(text)
         set_user_state(uid, 'WAIT_PROD_CONTENT', u['temp_data'])
-        bot.send_message(chat_id, t(l, 'enter_product_content'))
+        bot.send_message(chat_id, t(l, 'admin_fsm_prod_content'))
 
     elif state == 'WAIT_PROD_CONTENT':
         pid = str(uuid.uuid4())[:8]
@@ -146,7 +148,7 @@ def on_message(message):
         }
         save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Product saved!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_prod_saved'))
 
     elif state == 'WAIT_PROD_EDIT_NAME':
         pid = u['temp_data']['pid']
@@ -154,17 +156,17 @@ def on_message(message):
             db['products'][pid]['name'] = text
             save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Name updated!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_name_updated'))
 
     elif state == 'WAIT_PROD_EDIT_PRICE':
         if not text.isdigit():
-            return bot.send_message(chat_id, "❌ Numbers only.")
+            return bot.send_message(chat_id, t(l, 'admin_fsm_numbers_only'))
         pid = u['temp_data']['pid']
         if pid in db['products']:
             db['products'][pid]['price'] = float(text)
             save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Price updated!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_price_updated'))
 
     elif state == 'WAIT_PROD_EDIT_DESC':
         pid = u['temp_data']['pid']
@@ -172,7 +174,7 @@ def on_message(message):
             db['products'][pid]['description'] = text
             save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Description updated!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_desc_updated'))
 
     elif state == 'WAIT_PROD_EDIT_CONTENT':
         pid = u['temp_data']['pid']
@@ -180,20 +182,20 @@ def on_message(message):
             db['products'][pid]['content'] = text
             save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Content updated!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_content_updated'))
 
     # ── ADMIN FAQ FSM ─────────────────────
     elif state == 'WAIT_FAQ_Q':
         u['temp_data']['q'] = text
         set_user_state(uid, 'WAIT_FAQ_A', u['temp_data'])
-        bot.send_message(chat_id, "📝 Enter answer:")
+        bot.send_message(chat_id, t(l, 'admin_fsm_faq_a'))
 
     elif state == 'WAIT_FAQ_A':
         fid = str(uuid.uuid4())[:8]
         db['faqs'][fid] = {'q': u['temp_data']['q'], 'a': text}
         save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ FAQ saved!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_faq_saved'))
 
     elif state == 'WAIT_FAQ_EDIT_Q':
         fid = u['temp_data']['fid']
@@ -201,7 +203,7 @@ def on_message(message):
             db['faqs'][fid]['q'] = text
             save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Question updated!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_q_updated'))
 
     elif state == 'WAIT_FAQ_EDIT_A':
         fid = u['temp_data']['fid']
@@ -209,7 +211,7 @@ def on_message(message):
             db['faqs'][fid]['a'] = text
             save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Answer updated!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_a_updated'))
 
     # ── ADMIN CONFIG FSM ──────────────────
     elif state.startswith('WAIT_ADMIN_CFG_'):
@@ -219,15 +221,15 @@ def on_message(message):
         db['config'][key] = text
         save_db()
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "✅ Setting updated successfully!")
+        bot.send_message(chat_id, t(l, 'admin_fsm_setting_updated'))
 
     # ── ADMIN BROADCAST FSM ───────────────
     elif state == 'WAIT_ADMIN_BROADCAST':
         set_user_state(uid, 'IDLE')
-        bot.send_message(chat_id, "⏳ Sending broadcast in background...")
+        bot.send_message(chat_id, t(l, 'admin_fsm_broadcast_start'))
 
         # Bug #6 fixed: non-blocking thread so bot stays responsive
-        def do_broadcast(msg_text, admin_chat_id):
+        def do_broadcast(msg_text, admin_chat_id, admin_lang):
             sent, failed = 0, 0
             for user_id in list(db['users'].keys()):
                 try:
@@ -235,55 +237,48 @@ def on_message(message):
                     sent += 1
                 except Exception:
                     failed += 1
-            bot.send_message(admin_chat_id, f"✅ Broadcast complete!\n📤 Sent: {sent}\n❌ Failed: {failed}")
+            bot.send_message(admin_chat_id, t(admin_lang, 'admin_fsm_broadcast_done', sent=sent, failed=failed))
 
-        threading.Thread(target=do_broadcast, args=(text, chat_id), daemon=True).start()
+        threading.Thread(target=do_broadcast, args=(text, chat_id, l), daemon=True).start()
 
     # ── ADMIN USER MANAGEMENT FSM ─────────
     elif state == 'WAIT_ADMIN_USER_ID':
         if text not in db['users']:
             set_user_state(uid, 'IDLE')
-            return bot.send_message(chat_id, "❌ User not found in DB.")
+            return bot.send_message(chat_id, t(l, 'admin_fsm_user_not_found'))
 
         target = db['users'][text]
         set_user_state(uid, 'IDLE')
         mk = types.InlineKeyboardMarkup()
         mk.row(
-            types.InlineKeyboardButton("➕ Add Balance", callback_data=f"adminuser_add_{text}"),
-            types.InlineKeyboardButton("➖ Deduct Balance", callback_data=f"adminuser_sub_{text}")
+            types.InlineKeyboardButton(t(l, 'admin_btn_add_balance'), callback_data=f"adminuser_add_{text}"),
+            types.InlineKeyboardButton(t(l, 'admin_btn_sub_balance'), callback_data=f"adminuser_sub_{text}")
         )
-        mk.add(types.InlineKeyboardButton("◀️ Back", callback_data="menu_admin"))
-        info = (
-            f"👤 *User Profile*\n"
-            f"🆔 ID: `{text}`\n"
-            f"💰 Balance: *${target.get('balance', 0)}*\n"
-            f"📦 Purchases: *{target.get('purchases', 0)}*\n"
-            f"🔗 Invites: *{target.get('invites', 0)}*\n"
-            f"🗣 Language: *{target.get('lang', 'en')}*\n"
-            f"📊 State: *{target.get('state', 'IDLE')}*"
-        )
+        mk.add(types.InlineKeyboardButton(t(l, 'btn_back'), callback_data="menu_admin"))
+        
+        info = t(l, 'admin_user_profile', id=text, balance=f"${target.get('balance', 0)}", purchases=target.get('purchases', 0), invites=target.get('invites', 0), lang=target.get('lang', 'en'), state=target.get('state', 'IDLE'))
         bot.send_message(chat_id, info, reply_markup=mk, parse_mode='Markdown')
 
     elif state == 'WAIT_ADMIN_USER_ADD_BAL':
         if not text.replace('.', '', 1).isdigit():
-            return bot.send_message(chat_id, "❌ Numbers only.")
+            return bot.send_message(chat_id, t(l, 'admin_fsm_numbers_only'))
         target_uid = u['temp_data']['target']
         if target_uid in db['users']:
             db['users'][target_uid]['balance'] = round(db['users'][target_uid]['balance'] + float(text), 2)
             save_db()
-            bot.send_message(chat_id, f"✅ Added ${text} to user `{target_uid}`.\nNew balance: *${db['users'][target_uid]['balance']}*", parse_mode='Markdown')
+            bot.send_message(chat_id, t(l, 'admin_fsm_added_bal', amount=f"${text}", target=target_uid, new_bal=f"${db['users'][target_uid]['balance']}"), parse_mode='Markdown')
         set_user_state(uid, 'IDLE')
 
     elif state == 'WAIT_ADMIN_USER_SUB_BAL':
         if not text.replace('.', '', 1).isdigit():
-            return bot.send_message(chat_id, "❌ Numbers only.")
+            return bot.send_message(chat_id, t(l, 'admin_fsm_numbers_only'))
         target_uid = u['temp_data']['target']
         if target_uid in db['users']:
             # Bug #10 fixed: balance cannot go below 0
             new_bal = max(0.0, round(db['users'][target_uid]['balance'] - float(text), 2))
             db['users'][target_uid]['balance'] = new_bal
             save_db()
-            bot.send_message(chat_id, f"✅ Deducted ${text} from user `{target_uid}`.\nNew balance: *${new_bal}*", parse_mode='Markdown')
+            bot.send_message(chat_id, t(l, 'admin_fsm_sub_bal', amount=f"${text}", target=target_uid, new_bal=f"${new_bal}"), parse_mode='Markdown')
         set_user_state(uid, 'IDLE')
 
 # ─────────────────────────────────────────

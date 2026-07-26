@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## v4.2.0 (Admin Panel Localization):
+- **Localization**: The Admin Panel and all administrative bot prompts are now fully localized. If a user sets their language to Persian (`fa`), the entire Admin Panel interface, FSM states, and system notifications will be displayed in Persian.
+
 ## v4.1.0 (Audit Fixes & New Features):
 - **Product Delivery**: Products now have a "content" field that is automatically delivered to the buyer upon successful purchase. Products also now support descriptions.
 - **Order History**: Added a new menu for users to view their past purchases and orders.
