@@ -1,7 +1,7 @@
 #!/bin/bash
 # ==============================================================================
 # BlueFalcon Telegram Bot
-# Version: v2.1
+# Version: Dynamic (see VERSION file)
 # Description: Professional-grade Linux deployment manager for Telegram Bots.
 # ==============================================================================
 

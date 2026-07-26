@@ -11,6 +11,12 @@ def handle_admin_callback(call):
     l = get_lang(uid)
     data = call.data
     
+    # Always acknowledge the callback
+    try:
+        bot.answer_callback_query(call.id)
+    except Exception:
+        pass
+    
     if data == 'menu_admin':
         mk = types.InlineKeyboardMarkup()
         mk.row(types.InlineKeyboardButton("📊 Statistics", callback_data='admin_stats'))
@@ -54,12 +60,15 @@ def handle_admin_callback(call):
             types.InlineKeyboardButton("Card Number", callback_data='admin_cfg_card_num'),
             types.InlineKeyboardButton("Card Name", callback_data='admin_cfg_card_name')
         )
-        mk.row(types.InlineKeyboardButton("Support ID", callback_data='admin_cfg_support_id'))
+        mk.row(
+            types.InlineKeyboardButton("Support ID", callback_data='admin_cfg_support_id'),
+            types.InlineKeyboardButton("Invite Bonus", callback_data='admin_cfg_invite_bonus')
+        )
         mk.row(types.InlineKeyboardButton("◀️ Back", callback_data='menu_admin'))
         bot.edit_message_text("⚙️ *Bot Settings*", chat_id, call.message.message_id, reply_markup=mk, parse_mode='Markdown')
 
     elif data.startswith('admin_cfg_'):
-        key = data.replace('admin_cfg_', '')
+        key = data.replace('admin_cfg_', '', 1)
         set_user_state(uid, f'WAIT_ADMIN_CFG_{key.upper()}')
         bot.edit_message_text(f"📝 Send the new text for `{key}`:", chat_id, call.message.message_id, parse_mode='Markdown')
 
@@ -77,30 +86,51 @@ def handle_admin_callback(call):
         bot.edit_message_text("📝 Enter product name:", chat_id, call.message.message_id)
 
     elif data.startswith('admin_prod_'):
-        pid = data.split('_')[2]
-        if pid not in db['products']: return bot.answer_callback_query(call.id, "Not found!")
+        pid = data.replace('admin_prod_', '', 1)
+        if pid not in db['products']: return bot.answer_callback_query(call.id, "Not found!", show_alert=True)
         p = db['products'][pid]
         mk = types.InlineKeyboardMarkup()
         mk.row(
             types.InlineKeyboardButton("📝 Edit Name", callback_data=f'editname_prod_{pid}'),
             types.InlineKeyboardButton("💵 Edit Price", callback_data=f'editprice_prod_{pid}')
         )
+        mk.row(
+            types.InlineKeyboardButton("📄 Edit Desc", callback_data=f'editdesc_prod_{pid}'),
+            types.InlineKeyboardButton("📦 Edit Content", callback_data=f'editcontent_prod_{pid}')
+        )
         mk.row(types.InlineKeyboardButton("❌ Remove Product", callback_data=f'delprod_{pid}'))
         mk.row(types.InlineKeyboardButton("◀️ Back", callback_data='admin_products'))
-        bot.edit_message_text(f"🛍️ *Product:* {p['name']}\n💵 *Price:* ${p['price']}", chat_id, call.message.message_id, reply_markup=mk, parse_mode='Markdown')
+        
+        info = (
+            f"🛍️ *Product:* {p['name']}\n"
+            f"💵 *Price:* ${p['price']}\n"
+            f"📄 *Desc:* {p.get('description', '—')}\n"
+            f"📦 *Content:* {p.get('content', '—')}"
+        )
+        bot.edit_message_text(info, chat_id, call.message.message_id, reply_markup=mk, parse_mode='Markdown')
 
     elif data.startswith('editname_prod_'):
-        pid = data.split('_')[2]
+        pid = data.replace('editname_prod_', '', 1)
         set_user_state(uid, 'WAIT_PROD_EDIT_NAME', {'pid': pid})
         bot.edit_message_text("📝 Send new product name:", chat_id, call.message.message_id)
 
     elif data.startswith('editprice_prod_'):
-        pid = data.split('_')[2]
+        pid = data.replace('editprice_prod_', '', 1)
         set_user_state(uid, 'WAIT_PROD_EDIT_PRICE', {'pid': pid})
         bot.edit_message_text("💵 Send new product price (numbers only):", chat_id, call.message.message_id)
+        
+    elif data.startswith('editdesc_prod_'):
+        pid = data.replace('editdesc_prod_', '', 1)
+        set_user_state(uid, 'WAIT_PROD_EDIT_DESC', {'pid': pid})
+        bot.edit_message_text("📄 Send new product description:", chat_id, call.message.message_id)
+        
+    elif data.startswith('editcontent_prod_'):
+        pid = data.replace('editcontent_prod_', '', 1)
+        set_user_state(uid, 'WAIT_PROD_EDIT_CONTENT', {'pid': pid})
+        bot.edit_message_text("📦 Send new product content (delivered upon purchase):", chat_id, call.message.message_id)
 
     elif data.startswith('delprod_'):
-        pid = data.split('_')[1]
+        pid = data.replace('delprod_', '', 1)
         if pid in db['products']:
             del db['products'][pid]
             save_db()
@@ -122,8 +152,8 @@ def handle_admin_callback(call):
         bot.edit_message_text("📝 Enter FAQ Question:", chat_id, call.message.message_id)
 
     elif data.startswith('admin_faq_'):
-        fid = data.split('_')[2]
-        if fid not in db['faqs']: return bot.answer_callback_query(call.id, "Not found!")
+        fid = data.replace('admin_faq_', '', 1)
+        if fid not in db['faqs']: return bot.answer_callback_query(call.id, "Not found!", show_alert=True)
         f = db['faqs'][fid]
         mk = types.InlineKeyboardMarkup()
         mk.row(
@@ -135,17 +165,17 @@ def handle_admin_callback(call):
         bot.edit_message_text(f"❓ *Q:* {f['q']}\n💡 *A:* {f['a']}", chat_id, call.message.message_id, reply_markup=mk, parse_mode='Markdown')
 
     elif data.startswith('editq_faq_'):
-        fid = data.split('_')[2]
+        fid = data.replace('editq_faq_', '', 1)
         set_user_state(uid, 'WAIT_FAQ_EDIT_Q', {'fid': fid})
         bot.edit_message_text("📝 Send new question:", chat_id, call.message.message_id)
 
     elif data.startswith('edita_faq_'):
-        fid = data.split('_')[2]
+        fid = data.replace('edita_faq_', '', 1)
         set_user_state(uid, 'WAIT_FAQ_EDIT_A', {'fid': fid})
         bot.edit_message_text("📝 Send new answer:", chat_id, call.message.message_id)
 
     elif data.startswith('delfaq_'):
-        fid = data.split('_')[1]
+        fid = data.replace('delfaq_', '', 1)
         if fid in db['faqs']:
             del db['faqs'][fid]
             save_db()
@@ -155,12 +185,12 @@ def handle_admin_callback(call):
 
     # User Management Balance Callbacks
     elif data.startswith('adminuser_add_'):
-        target = data.split('_')[2]
+        target = data.replace('adminuser_add_', '', 1)
         set_user_state(uid, 'WAIT_ADMIN_USER_ADD_BAL', {'target': target})
         bot.edit_message_text(f"➕ Enter amount to ADD to {target}:", chat_id, call.message.message_id)
 
     elif data.startswith('adminuser_sub_'):
-        target = data.split('_')[2]
+        target = data.replace('adminuser_sub_', '', 1)
         set_user_state(uid, 'WAIT_ADMIN_USER_SUB_BAL', {'target': target})
         bot.edit_message_text(f"➖ Enter amount to DEDUCT from {target}:", chat_id, call.message.message_id)
 
@@ -175,10 +205,16 @@ def handle_admin_callback(call):
         
         if action == 'approve':
             u = get_user(user_id)
-            u['balance'] += float(amount)
+            u['balance'] = round(u['balance'] + float(amount), 2)
             save_db()
             bot.edit_message_text(f"✅ Approved ${amount} for {user_id}", chat_id, call.message.message_id)
-            bot.send_message(user_id, t(target_lang, 'receipt_approved', amount=amount))
+            try:
+                bot.send_message(user_id, t(target_lang, 'receipt_approved', amount=amount, new_balance=u['balance']), parse_mode='Markdown')
+            except Exception:
+                pass
         else:
             bot.edit_message_text(f"❌ Rejected receipt from {user_id}", chat_id, call.message.message_id)
-            bot.send_message(user_id, t(target_lang, 'receipt_rejected'))
+            try:
+                bot.send_message(user_id, t(target_lang, 'receipt_rejected'))
+            except Exception:
+                pass

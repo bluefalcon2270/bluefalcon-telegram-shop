@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## v4.1.0 (Audit Fixes & New Features):
+- **Product Delivery**: Products now have a "content" field that is automatically delivered to the buyer upon successful purchase. Products also now support descriptions.
+- **Order History**: Added a new menu for users to view their past purchases and orders.
+- **Inviter Rewards**: Added an admin-configurable "Invite Bonus". When a referred user makes a purchase, their inviter automatically receives the bonus balance.
+- **Improved Receipt Flow**: Users are now prompted to enter the amount they transferred *before* submitting their receipt ID, allowing admins to approve the exact amount accurately.
+- **Bug Fixes**: 
+  - Fixed language selection never appearing for new users.
+  - Fixed the card number ignoring admin config.
+  - Fixed blocking broadcast by moving it to a background thread.
+  - Fixed fragile ID extraction in admin handlers.
+  - Added `/cancel` command to escape stuck admin states.
+  - Fixed balance able to go negative during manual deductions.
+  - Added empty-state messages for Products and FAQs.
+  - Fixed `bluefalcon.sh` having Windows line endings.
+  - Added `answer_callback_query` to prevent buttons from spinning infinitely.
+
 ## v4.0.0 (Ultimate Admin Panel Overhaul):
 - **Dynamic Configuration**: Removed hardcoded text from `locales.py`. The Welcome message, Card details, and Support handle can now be edited dynamically directly from the Admin Panel.
 - **Bot Statistics**: Added a new dashboard showing total users, system balance, active products, and FAQs.
