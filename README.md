@@ -19,7 +19,7 @@ A robust, automated deployment toolkit designed to easily launch and manage Pyth
 <br>
 
 ## 📸 Screenshot
-![Screenshot](screenshot.png)
+
 
 <br>
 
