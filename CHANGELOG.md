@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v4.6] - 2026-08-23
+- Fixed case-sensitivity bug in README.md that caused the preview image (`Screenshot.png`) to break on GitHub.
+
 ## [v4.5] - 2026-08-23
 - Fixed legacy `bluefalcon-bot-manager` references in `install.sh` to correctly point to the `BlueFalcon Telegram Bot` (`bluefalcon-telegram-bot`) repository.
 
