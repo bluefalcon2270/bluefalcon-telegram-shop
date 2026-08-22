@@ -20,7 +20,7 @@ readonly NC='\033[0m'
 readonly BOT_DIR="/opt/bluefalcon-bot"
 readonly MAIN_SCRIPT_DEST="${BOT_DIR}/bluefalcon.sh"
 readonly SYMLINK_PATH="/usr/local/bin/bluefalcon"
-readonly REMOTE_REPO="https://github.com/bluefalcon2270/bluefalcon-bot-manager.git"
+readonly REMOTE_REPO="https://github.com/bluefalcon2270/bluefalcon-telegram-bot.git"
 readonly LOG_FILE="/var/log/bluefalcon-bootstrap.log"
 
 # ==========================================
@@ -123,7 +123,7 @@ create_symlink() {
 # EXECUTION
 # ==========================================
 clear
-BOOTSTRAP_VERSION=$(curl -s https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-bot-manager/main/VERSION || echo "Unknown")
+BOOTSTRAP_VERSION=$(curl -s https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-telegram-bot/main/VERSION || echo "Unknown")
 echo -e "${BOLD_BLUE}======================================================${NC}"
 echo -e "${BOLD_BLUE}     BlueFalcon Telegram Bot Bootstrap (v${BOOTSTRAP_VERSION})    ${NC}"
 echo -e "${BOLD_BLUE}======================================================${NC}"

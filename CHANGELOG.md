@@ -2,7 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
-## v4.4.0
+## [v4.5] - 2026-08-23
+- Fixed legacy `bluefalcon-bot-manager` references in `install.sh` to correctly point to the `BlueFalcon Telegram Bot` (`bluefalcon-telegram-bot`) repository.
+
+## [v4.4] - 2026-08-23
 - Standardized project name, README, and common files structure.
 
 ## v4.3.0 (Full Bug Fix Pass):
