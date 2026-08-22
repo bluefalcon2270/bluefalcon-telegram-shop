@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v4.7] - 2026-08-23
+- Improved Markdown spacing in the README.md 'How to Use' section to give the code block more visual breathing room.
+
 ## [v4.6] - 2026-08-23
 - Fixed case-sensitivity bug in README.md that caused the preview image (`Screenshot.png`) to break on GitHub.
 

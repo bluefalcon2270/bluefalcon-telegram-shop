@@ -5,7 +5,7 @@
 **The strict, secure, and automated Linux deployment toolkit for Telegram Bots.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-[![Version](https://img.shields.io/badge/Version-v4.6-007AFF?style=for-the-badge)](#)
+[![Version](https://img.shields.io/badge/Version-v4.7-007AFF?style=for-the-badge)](#)
 [![Language](https://img.shields.io/badge/Written%20in-Bash%2FPython-3776AB?style=for-the-badge&logo=gnu-bash&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
@@ -25,10 +25,13 @@ A robust, automated deployment toolkit designed to easily launch and manage Pyth
 
 ## 🚀 How to Use
 1. **Connect:** SSH into your Linux server (Debian/Ubuntu).
+
 2. **Run the Installer:** Paste the following command to automatically download and run the installer:
+   
    ```bash
    bash <(curl -Ls https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-telegram-bot/main/install.sh)
    ```
+
 3. **Enjoy:** Follow the prompts to input your bot token and start your bot automatically as a background service.
 
 <br>
