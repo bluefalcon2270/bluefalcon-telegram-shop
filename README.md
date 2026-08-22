@@ -1,72 +1,65 @@
 <div align="center">
 
-# 🤖 BlueFalcon Telegram Bot
+# 🦅 BlueFalcon Telegram Bot
 
 **The strict, secure, and automated Linux deployment toolkit for Telegram Bots.**
 
-![Version](https://img.shields.io/badge/Version-v1.9-blue?style=for-the-badge)
-![Linux](https://img.shields.io/badge/Platform-Debian%20%7C%20Ubuntu-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-[![Language](https://img.shields.io/badge/Written%20in-Shell/Python-121011?style=for-the-badge&logo=gnu-bash&logoColor=white)](https://www.gnu.org/software/bash/)
+![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
+[![Version](https://img.shields.io/badge/Version-v4.4.0-007AFF?style=for-the-badge)](#)
+[![Language](https://img.shields.io/badge/Written%20in-Bash%2FPython-3776AB?style=for-the-badge&logo=gnu-bash&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
-[![YouTube](https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@BlueFalcon2270)
 
-<br />
 </div>
 
-An expert-grade, meticulously strict Linux deployment toolkit for Telegram Bots. Easngineered specifically for modern Debian and Ubuntu server environments, it handles completely automated dependency installations, secure configuration generation, and persistent background execution with a professional terminal UI.
+<br>
+
+## 📖 About
+A robust, automated deployment toolkit designed to easily launch and manage Python-based Telegram bots on Linux servers. It handles environment setup, dependencies, daemonization via systemd, and provides a streamlined deployment pipeline.
 
 <br>
 
-## ⚡ Quick Run
-Run this single command with root privileges on your fresh VPS. It acts as a secure bootstrap wrapper to bypass memory-execution limitations, pulling the core payload directly to your disk:
-
-```bash
-bash <(curl -Ls https://raw.githubusercontent.com/bluefalcon2270/bluefalcon-bot-manager/main/install.sh)
-```
-
-**Global Shortcut:** Once installed, simply type `bluefalcon` from anywhere in your terminal to instantly launch the system manager!
+## 📸 Screenshot
+![Screenshot](screenshot.png)
 
 <br>
 
-## 🏗️ System Architecture
-The toolkit is structured strictly to prevent data loss, ensure system idempotency, and isolate credentials:
-
-* **The Bootstrap (`/install.sh`):** A lightweight memory-execution bypass that verifies your OS, installs `curl` silently if missing, and downloads the main payload.
-* **The Core Payload (`/opt/bluefalcon-bot/bluefalcon.sh`):** The interactive UI and core execution logic.
-* **Isolated Configurations (`/etc/bluefalcon/config.conf`):** All sensitive Telegram API tokens and Admin IDs are stored outside the code repository with strict `chmod 600` permissions.
-* **Background Logs (`/var/log/bluefalcon-script.log`):** Centralized standard output tracking to keep your terminal clean while providing easy debugging.
+## 🚀 How to Use
+1. **Connect:** SSH into your Linux server (Debian/Ubuntu).
+2. **Run:** Execute the installation script provided in the repository.
+3. **Enjoy:** Follow the prompts to input your bot token and start your bot automatically as a background service.
 
 <br>
 
-## 🌟 Features
-
-### 1️⃣ Strict Mode Operations
-* **Bash Strictness:** Runs entirely under `set -eEu -o pipefail` to guarantee execution failure on unhandled errors, undefined variables, or pipeline issues.
-* **Idempotency:** Re-running core functions (such as system package installations) will not corrupt or duplicate modifications on the server.
-* **Pre-Flight Checks:** Validates OS versions, verifies root permissions, and checks for `apt`/`dpkg` locks before initiating the menu.
-
-### 2️⃣ Automated Environment Setup
-* **Non-Interactive APT:** Silently processes package dependencies (`DEBIAN_FRONTEND=noninteractive`) for `python3`, `pip`, and `venv` without freezing the terminal.
-* **Python Virtual Environments:** Automatically builds an isolated `venv` and installs your exact bot dependencies via `requirements.txt`.
-
-### 3️⃣ Professional Terminal UI
-* **Clean Dashboards:** Implements strict ASCII box structures and clean input validation logic without messy terminal hints.
-* **Visual Progress:** Features animated braille progress spinners (⠋⠙⠹⠸⠼) for background tasks, masking ugly system installation outputs.
-* **Cursor Management:** Silently hides the terminal cursor during script execution to prevent visual artifacting.
-
-### 4️⃣ Bot Execution & Lifecycle
-* **Persistent Polling:** Securely launches your Python bot in the background using `nohup`, logging its PID to easily start, stop, or restart the service from the UI.
-* **Integrated Log Viewer:** Includes a built-in menu option to instantly tail and view the background execution logs without leaving the tool.
+## ✨ Features
+- **Automated Setup:** Sets up Python virtual environments and installs all required dependencies automatically.
+- **Daemonization:** Registers your bot as a `systemd` service for automatic startup and crash recovery.
+- **Secure Deployment:** Built with strict security policies to run bots safely without running them as root unnecessarily.
 
 <br>
 
-## ✅ Supported Systems
-| Distribution | Compatibility |
+## 💻 Supported Systems
+| Operating System | Compatibility |
 | :--- | :---: |
-| **Ubuntu** (22.04, 24.04+) | ✅ |
-| **Debian** (11, 12, 13+) | ✅ |
+| **Ubuntu 20.04 / 22.04** | ✅ |
+| **Debian 11 / 12** | ✅ |
 
 <br>
+
+## 📺 Video Tutorial
+*(A video tutorial is coming soon! Check back later for a link to the YouTube walkthrough.)*
+
+[![YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@BlueFalcon2270)
+
+<br>
+
+## ☕ Support & Donate
+If you find this tool helpful and want to support its continued development, consider buying me a coffee or donating via crypto!
+
+- **Gram on ton:** `UQAQ1fZyX_EAcz0Q5z7sEfQxE0SCrVfycq5spWz0OQIOtrJl`
+- **Solana:** `CRrd7ABM8ZMLNDPvo6Jkq354FpqoUFcNmuN74ztCUcM1`
+- **Ethereum:** `0x1ec913bb2a65968945103da1734e987a9d1926d8`
 
 ---
-**Watch the Tutorial:** I use these exact deployment methodologies in my YouTube tutorials to ensure viewers have standardized, error-free environments. Subscribe at [@BlueFalcon2270](https://www.youtube.com/@BlueFalcon2270).
+<div align="center">
+<i>Created by BlueFalcon</i>
+</div>

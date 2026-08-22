@@ -2,6 +2,9 @@
 
 All notable changes to this project will be documented in this file.
 
+## v4.4.0
+- Standardized project name, README, and common files structure.
+
 ## v4.3.0 (Full Bug Fix Pass):
 - Fixed missing `admin_btn_add_product` / `admin_btn_add_faq` locale keys (buttons showed raw key name).
 - Fixed $0 and negative receipt amounts being accepted; now properly rejected with a localized error.
