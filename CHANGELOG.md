@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v4.8] - 2026-12-15
+### Changed
+- Renamed project from **BlueFalcon Telegram Bot** to **BlueFalcon Telegram Shop** (`bluefalcon-telegram-shop`).
+- Updated bootstrap installer/repo URLs, CLI header banner, `VERSION`, and README badge.
+
 ## [v4.7] - 2026-08-23
 - Improved Markdown spacing in the README.md 'How to Use' section to give the code block more visual breathing room.
 

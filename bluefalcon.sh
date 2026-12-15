@@ -1,6 +1,6 @@
 #!/bin/bash
 # ==============================================================================
-# BlueFalcon Telegram Bot
+# BlueFalcon Telegram Shop
 # Version: Dynamic (see VERSION file)
 # Description: Professional-grade Linux deployment manager for Telegram Bots.
 # ==============================================================================
@@ -150,7 +150,7 @@ show_menu() {
     fi
 
     echo -e "${C_BLUE}${C_BOLD}=====================================================${C_RESET}"
-    echo -e "${C_BLUE}${C_BOLD}      🦅 BlueFalcon Telegram Bot ($SCRIPT_VERSION) 🦅        ${C_RESET}"
+    echo -e "${C_BLUE}${C_BOLD}      🦅 BlueFalcon Telegram Shop ($SCRIPT_VERSION) 🦅       ${C_RESET}"
     echo -e "${C_BLUE}${C_BOLD}=====================================================${C_RESET}"
     echo ""
     echo -e " Status: $status_line"
