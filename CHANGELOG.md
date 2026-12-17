@@ -2,6 +2,11 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v4.9] - 2026-12-17
+### Changed
+- Updated `.agents/AGENTS.md` to reference `d:\Dev\Github\BlueFalcon\00- Project Rules\AGENTS.md`.
+- Bumped version to `v4.9` across `VERSION` and README badge.
+
 ## [v4.8] - 2026-12-15
 ### Changed
 - Renamed project from **BlueFalcon Telegram Bot** to **BlueFalcon Telegram Shop** (`bluefalcon-telegram-shop`).

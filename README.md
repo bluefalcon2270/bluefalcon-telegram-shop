@@ -5,7 +5,7 @@
 **The strict, secure, and automated Linux deployment toolkit for Telegram Bots.**
 
 ![Platform](https://img.shields.io/badge/Platform-Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)
-![Version](https://img.shields.io/badge/Version-v4.8-007AFF?style=flat-square)
+![Version](https://img.shields.io/badge/Version-v4.9-007AFF?style=flat-square)
 [![Language](https://img.shields.io/badge/Written%20in-Bash%2FPython-3776AB?style=for-the-badge&logo=gnu-bash&logoColor=white)](#)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](LICENSE)
 
